@@ -1,0 +1,199 @@
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e0f2ff, #f9faff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Contenedor del formulario */
+.container {
+  background: white;
+  padding: 40px 50px;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 420px;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Título del formulario */
+h2 {
+  text-align: center;
+  color: #1669ff;
+  font-size: 26px;
+  margin-bottom: 30px;
+}
+
+/* Etiquetas */
+label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+  display: block;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  border: 1.5px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: #1669ff;
+  box-shadow: 0 0 5px rgba(22, 105, 255, 0.3);
+  outline: none;
+}
+
+/* Botón principal */
+button {
+  width: 100%;
+  padding: 12px;
+  background: #1669ff;
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: #0f52d9;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Mensajes */
+.error-msg,
+.success-msg {
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+}
+
+.error-msg {
+  color: #e63946;
+}
+
+.success-msg {
+  color: #2a9d8f;
+}
+
+/* Enlace para cambiar entre login/registro */
+.toggle-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.toggle-link a {
+  color: #1669ff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.toggle-link a:hover {
+  text-decoration: underline;
+  color: #0f52d9;
+}
+
+/* Ocultar formularios */
+.hidden {
+  display: none;
+}
+
+/* --- NUEVOS ESTILOS AGREGADOS --- */
+
+/* Contenedor para las alertas debajo del formulario */
+#alertPlaceholder {
+  margin-top: 1rem;
+}
+
+/* Estilos para las tarjetas de historial */
+.card {
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+  cursor: default;
+  background: white;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card-body {
+  padding: 1rem 1.25rem;
+}
+
+.card-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+  color: #1669ff;
+}
+
+.card-subtitle {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.3;
+  white-space: pre-wrap; /* Para respetar saltos de línea */
+}
+
+
+
+/* Ajuste responsive para pantallas pequeñas */
+@media (max-width: 480px) {
+  .container {
+    padding: 30px 20px;
+  }
+
+  #emotionChart {
+    max-width: 100%;
+  }
+}
+
+#emotionChart {
+  max-width: 700px;
+  margin: 2rem auto 4rem auto;
+  background: #121212; /* fondo negro oscuro */
+  padding: 1rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  display: block;
+}
+

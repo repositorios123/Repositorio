@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diario Emocional</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #f9faff, #e0f2ff);
+      transition: background 0.5s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background-color: #0d6efd;
+      color: white;
+      padding: 1rem 2rem;
+    }
+    header .btn-logout {
+      color: white;
+      border-color: white;
+    }
+
+    /* --- ESTILO MODERNO PARA LOS CUADROS --- */
+    .motivational-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin: 20px 0;
+      padding: 0 10px;
+    }
+
+    .motivational-header .card-recomendacion,
+    .motivational-header .card-puntos,
+    .motivational-header .card-reto {
+      background: linear-gradient(135deg, #ffffff, #f0f8ff);
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      padding: 24px 20px;
+      min-width: 280px;
+      flex: 1;
+      color: #333;
+      min-height: 160px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .motivational-header .card-recomendacion::before,
+    .motivational-header .card-puntos::before,
+    .motivational-header .card-reto::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(13,110,253,0.15), transparent);
+      border-radius: 50%;
+    }
+
+    .motivational-header .card-recomendacion:hover,
+    .motivational-header .card-puntos:hover,
+    .motivational-header .card-reto:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    }
+
+    .motivational-header h4 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #0d6efd;
+      font-weight: 600;
+    }
+
+    .motivational-header p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    /* Historial */
+    .card-emocion {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+    .emoji-emocion { font-size: 32px; }
+    .emocion-Feliz { background-color: #fff9c4; }
+    .emocion-Triste { background-color: #e1f5fe; }
+    .emocion-Enojado { background-color: #ffcdd2; }
+    .emocion-Ansioso { background-color: #ede7f6; }
+    .emocion-Calmado { background-color: #c8e6c9; }
+    .emocion-contenido h5 { margin: 0; font-size: 18px; }
+    .emocion-contenido p { margin: 0; font-size: 15px; }
+    .emocion-contenido h6 { font-size: 13px; color: #666; }
+
+    footer {
+      background: #111;
+      color: #eee;
+      padding: 20px 10px;
+      text-align: center;
+      margin-top: auto;
+      font-family: 'Orbitron', sans-serif;
+    }
+    footer h5 { color: #0d6efd; font-size: 18px; }
+    footer p { margin: 0; font-size: 14px; }
+    footer .iconos { font-size: 20px; margin-top: 10px; }
+    footer .iconos span { margin: 0 10px; color: #0dcaf0; cursor: default; }
+  </style>
+</head>
+<body>
+
+  <!-- Cuadros Mejorados -->
+  <div class="motivational-header">
+    <div class="card-recomendacion">
+      <div class="card-icon">✨</div>
+      <h4>Recomendación</h4>
+      <p id="recomendacion">Selecciona una emoción para recibir una recomendación.</p>
+    </div>
+    <div class="card-puntos">
+      <div class="card-icon">🏅</div>
+      <h4>Progreso</h4>
+      <p id="puntos">Puntos: 0 🟡</p>
+    </div>
+    <div class="card-reto">
+      <div class="card-icon">🎯</div>
+      <h4>Reto de hoy</h4>
+      <p id="reto">Selecciona una emoción para ver un reto.</p>
+      <button id="nuevoRetoBtn" class="btn btn-sm btn-primary mt-2">Nuevo reto</button>
+    </div>
+  </div>
+
+  <header class="d-flex justify-content-between align-items-center">
+    <h1 class="h4 m-0">Diario Emocional</h1>
+    <button id="logoutBtn" class="btn btn-outline-light btn-logout">Cerrar Sesión</button>
+  </header>
+
+  <main class="container mt-4">
+    <section class="mb-4">
+      <h2 class="mb-3">Evalúa tu emoción de hoy</h2>
+      <form id="emotionForm" class="row g-3">
+        <div class="col-md-4">
+          <label for="emotion" class="form-label">¿Cómo te sientes hoy?</label>
+          <select id="emotion" class="form-select" required>
+            <option value="" selected disabled>Selecciona una emoción</option>
+            <option value="Feliz">😊 Feliz</option>
+            <option value="Triste">😢 Triste</option>
+            <option value="Enojado">😠 Enojado</option>
+            <option value="Ansioso">😰 Ansioso</option>
+            <option value="Calmado">😌 Calmado</option>
+          </select>
+        </div>
+        <div class="col-md-8">
+          <label for="description" class="form-label">¿Qué te ha afectado hoy emocionalmente?</label>
+          <textarea id="description" class="form-control" rows="3" placeholder="Puedes escribir libremente..."></textarea>
+        </div>
+        <div class="col-12 d-grid">
+          <button type="button" id="saveEmotion" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="mb-5">
+      <h3>Historial de emociones</h3>
+      <button id="clearHistoryBtn" class="btn btn-danger btn-sm mb-3">Borrar todo el historial</button>
+      <div id="history" class="mt-3"></div>
+    </section>
+  </main>
+
+  <footer>
+    <h5>🌌 Diario Emocional</h5>
+    <p>Conviértete en el héroe de tu propia historia emocional 🚀</p>
+    <div class="iconos">
+      <span>🎮</span><span>🎧</span><span>💡</span><span>🧠</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    let userName = '';
+    let userData = JSON.parse(localStorage.getItem('emotionData') || '{}');
+
+    function pedirNombre() {
+      userName = prompt("¡Hola! ¿Cómo te llamas?") || "Amigo/a";
+      if (!userName.trim()) userName = "Amigo/a";
+      localStorage.setItem('currentUser', userName);
+    }
+    function getCurrentUser() { return localStorage.getItem('currentUser'); }
+    function saveUserData() { localStorage.setItem('emotionData', JSON.stringify(userData)); }
+    function getUserEmotions() {
+      const current = getCurrentUser();
+      return userData[current] || [];
+    }
+    function addEmotionEntry(entry) {
+      const current = getCurrentUser();
+      if (!userData[current]) userData[current] = [];
+      userData[current].push(entry);
+      saveUserData();
+    }
+    function aplicarEstiloPorEmocion(emocion) {
+      const body = document.body;
+      switch (emocion) {
+        case "Feliz": body.style.background = "linear-gradient(135deg, #fff9c4, #ffe082)"; break;
+        case "Triste": body.style.background = "linear-gradient(135deg, #b3e5fc, #81d4fa)"; break;
+        case "Enojado": body.style.background = "linear-gradient(135deg, #ffcdd2, #ef9a9a)"; break;
+        case "Ansioso": body.style.background = "linear-gradient(135deg, #d1c4e9, #b39ddb)"; break;
+        case "Calmado": body.style.background = "linear-gradient(135deg, #c8e6c9, #a5d6a7)"; break;
+        default: body.style.background = "linear-gradient(135deg, #f9faff, #e0f2ff)";
+      }
+    }
+
+    const iconos = {
+      "Feliz": "😊",
+      "Triste": "😢",
+      "Enojado": "😠",
+      "Ansioso": "😰",
+      "Calmado": "😌"
+    };
+    const mensajesPorEmocion = {
+      "Feliz": [ (n, d) => `¡Hola ${n}! Qué alegría saber que te sientes feliz hoy.\nRecuerda: ${d}` ],
+      "Triste": [ (n, d) => `${n}, está bien sentir tristeza.\nTu mensaje interno: ${d}` ],
+      "Enojado": [ (n, d) => `Respira profundo, ${n}.\nLo que sentiste: ${d}` ],
+      "Ansioso": [ (n, d) => `${n}, la ansiedad puede ser abrumadora.\nLo que dijiste: ${d}` ],
+      "Calmado": [ (n, d) => `${n}, disfruta este momento de calma.\nTu pensamiento: ${d}` ]
+    };
+    const retosPorEmocion = {
+      "Feliz": [ "Comparte una sonrisa con alguien nuevo hoy." ],
+      "Triste": [ "Escribe una carta a ti mismo/a con palabras de ánimo." ],
+      "Enojado": [ "Practica 5 minutos de respiración profunda." ],
+      "Ansioso": [ "Dedica 10 minutos a la meditación guiada." ],
+      "Calmado": [ "Haz un breve diario de gratitud." ]
+    };
+
+    function mostrarRecomendacion(emocion, descripcion) {
+      const contenedor = document.getElementById('recomendacion');
+      if (!emocion || !mensajesPorEmocion[emocion]) {
+        contenedor.innerText = "Selecciona una emoción para recibir una recomendación.";
+        return;
+      }
+      const mensajes = mensajesPorEmocion[emocion];
+      const mensaje = mensajes[Math.floor(Math.random() * mensajes.length)];
+      contenedor.innerText = mensaje(userName, descripcion || "Sin descripción.");
+    }
+    function mostrarReto(emocion) {
+      const contenedor = document.getElementById('reto');
+      if (!emocion || !retosPorEmocion[emocion]) {
+        contenedor.innerText = "Selecciona una emoción para ver un reto.";
+        return;
+      }
+      const retos = retosPorEmocion[emocion];
+      contenedor.innerText = retos[Math.floor(Math.random() * retos.length)];
+    }
+    function actualizarPuntosUI() {
+      const puntosUI = document.getElementById('puntos');
+      const historial = getUserEmotions();
+      puntosUI.innerText = `Puntos: ${historial.length} 🟡`;
+    }
+    function renderHistory() {
+      const historyContainer = document.getElementById('history');
+      const historial = getUserEmotions();
+      historyContainer.innerHTML = '';
+      if (historial.length === 0) {
+        historyContainer.innerHTML = '<p class="text-muted">No hay registros aún.</p>';
+        return;
+      }
+      [...historial].reverse().forEach(entry => {
+        const card = document.createElement('div');
+        const emocion = entry.emotion;
+        const descripcion = entry.description || '<i>Sin descripción</i>';
+        const fecha = entry.date;
+        const clase = `card-emocion emocion-${emocion}`;
+        const icono = iconos[emocion] || '🙂';
+        card.className = clase;
+        card.innerHTML = `
+          <div class="emoji-emocion">${icono}</div>
+          <div class="emocion-contenido">
+            <h5>${emocion}</h5>
+            <h6>${fecha}</h6>
+            <p>${descripcion}</p>
+          </div>
+        `;
+        historyContainer.appendChild(card);
+      });
+    }
+
+    document.getElementById('saveEmotion').addEventListener('click', () => {
+      const emocion = document.getElementById('emotion').value;
+      const descripcion = document.getElementById('description').value.trim();
+      if (!emocion) return alert('Selecciona una emoción.');
+      const date = new Date().toLocaleString();
+      addEmotionEntry({ emotion: emocion, description: descripcion, date });
+      document.getElementById('emotion').value = '';
+      document.getElementById('description').value = '';
+      aplicarEstiloPorEmocion('');
+      mostrarRecomendacion('', '');
+      mostrarReto('');
+      renderHistory();
+      actualizarPuntosUI();
+      alert('¡Emoción guardada con éxito, ' + userName + '!');
+    });
+    document.getElementById('emotion').addEventListener('change', (e) => {
+      const emocion = e.target.value;
+      const descripcion = document.getElementById('description').value.trim();
+      aplicarEstiloPorEmocion(emocion);
+      mostrarRecomendacion(emocion, descripcion);
+      mostrarReto(emocion);
+    });
+    document.getElementById('nuevoRetoBtn').addEventListener('click', () => {
+      const emocion = document.getElementById('emotion').value;
+      if (!emocion) return alert('Selecciona una emoción primero.');
+      mostrarReto(emocion);
+    });
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+      if (confirm("¿Seguro que quieres borrar todo tu historial de emociones?")) {
+        const current = getCurrentUser();
+        if (userData[current]) {
+          userData[current] = [];
+          saveUserData();
+          renderHistory();
+          actualizarPuntosUI();
+          alert("Historial borrado con éxito.");
+        }
+      }
+    });
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('currentUser');
+      alert('Sesión cerrada.');
+      location.reload();
+    });
+    window.addEventListener('load', () => {
+      if (!getCurrentUser()) pedirNombre();
+      else userName = getCurrentUser();
+      renderHistory();
+      actualizarPuntosUI();
+      aplicarEstiloPorEmocion('');
+      mostrarRecomendacion('', '');
+      mostrarReto('');
+    });
+  </script>
+</body>
+</html>
